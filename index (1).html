@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho tư liệu – Tứ Sắc Khai Tâm</title>
+<style>
+body{margin:0;background:#1a0806;color:#f3e6cc;font:16px/1.6 "Noto Serif","Times New Roman",Georgia,serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 6px;font-size:1.8rem;color:#f5b82e}h2{margin:34px 0 12px;font-size:1.3rem;color:#f5b82e}
+p{margin:0;color:#cdbfa3}main{max-width:1100px;margin:0 auto;padding:0 20px 50px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.c{background:#260d0a;border:1px solid rgba(245,184,46,.3);border-radius:10px;overflow:hidden}
+.c img,.c video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.c div{padding:10px 12px;font-size:.85rem;word-break:break-all}
+.s{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;font-size:.78rem;background:#444}
+.ok{background:#1f7a3a}.er{background:#b3201a}
+</style>
+</head>
+<body>
+<header><h1>Kho tư liệu Tứ Sắc Khai Tâm</h1><p>Trang kiểm tra: mỗi mục có nhãn cho biết file đã tải được hay chưa.</p></header>
+<main>
+<h2>Video (thư mục y1)</h2><div class="g" id="v"></div>
+<h2>Ảnh (thư mục y2)</h2><div class="g" id="i"></div>
+</main>
+<script>
+const V=["y1/gioi-thieu.mp4","y1/phong-su.mp4"];
+const I=["bookmark-1","bookmark-2","bookmark-3","campus-tour-1","campus-tour-2","campus-tour3","khong-gian-khai-tam","moc-khoa","pin-cai","poscard-1","poscard-2","sac-lan-toa"].map(n=>"y2/"+n+".jpg");
+function add(box,path,tag){
+  const c=document.createElement("div");c.className="c";
+  const m=document.createElement(tag);
+  if(tag==="video"){m.controls=true;m.preload="metadata";m.playsInline=true}else m.loading="lazy";
+  const d=document.createElement("div");d.textContent=path;
+  const s=document.createElement("span");s.className="s";s.textContent="đang tải…";d.appendChild(document.createElement("br"));d.appendChild(s);
+  const ok=()=>{s.textContent="tải được";s.className="s ok"},er=()=>{s.textContent="lỗi: kiểm tra tên file";s.className="s er"};
+  m.addEventListener(tag==="video"?"loadedmetadata":"load",ok);m.addEventListener("error",er);
+  m.src=path;c.append(m,d);box.appendChild(c);
+}
+V.forEach(p=>add(document.getElementById("v"),p,"video"));
+I.forEach(p=>add(document.getElementById("i"),p,"img"));
+</script>
+</body>
+</html>
